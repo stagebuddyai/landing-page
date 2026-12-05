@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brooke Client Privacy Notice — Stage Buddy</title>
+  <meta name="description" content="What Brooke, Stage Buddy's AI booking coordinator, collects from the people she writes to, why, who handles it, and your choices. Covers email and text messages." />
+  <link rel="canonical" href="https://stagebuddy.app/privacy" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #0a0a0a;
+      --surface:    #161616;
+      --gold:       #c9a84c;
+      --gold-soft:  #e2c27d;
+      --gold-dim:   #7a6030;
+      --white:      #f4f0e8;
+      --muted:      #888880;
+      --border:     rgba(201,168,76,0.18);
+      --body:       rgba(244,240,232,0.78);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    .glow-top {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px 88px;
+    }
+
+    .back-nav {
+      position: relative;
+      z-index: 1;
+      padding: 20px 28px 0;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold-soft); }
+
+    .site-logo {
+      display: block;
+      text-align: center;
+      padding: 32px 0 36px;
+    }
+    .site-logo img {
+      width: 130px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* ── Document header ───────────────────────────────────────── */
+
+    .doc-header { text-align: center; padding-bottom: 44px; }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 6vw, 44px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .doc-title em { font-style: italic; color: var(--gold-soft); }
+
+    .gold-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold-dim);
+      margin: 20px auto 20px;
+    }
+
+    .doc-updated {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .doc-lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 18px auto 0;
+    }
+
+    /* ── Document body ─────────────────────────────────────────── */
+
+    .doc section {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 8px;
+    }
+
+    .doc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(21px, 3.6vw, 26px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .doc p,
+    .doc li {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--body);
+    }
+    .doc p { margin-bottom: 18px; }
+
+    .doc ul { list-style: none; margin: 0 0 22px; }
+    .doc li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .doc li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 12px;
+      color: var(--gold-dim);
+    }
+
+    .doc strong { font-weight: 500; color: var(--white); }
+
+    .doc a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .doc a:hover { color: var(--gold-soft); }
+
+    /* The sentence carriers look for, set apart so it cannot be missed. */
+    .doc .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--gold);
+      border-radius: 2px;
+      padding: 18px 22px;
+      margin: 4px 0 22px;
+      color: var(--white);
+    }
+
+    /* ── Who handles it ────────────────────────────────────────── */
+
+    .doc table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 24px;
+    }
+    .doc thead th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      padding: 0 16px 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc tbody th,
+    .doc tbody td {
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 13px 16px 13px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.07);
+    }
+    .doc tbody th {
+      font-weight: 500;
+      color: var(--white);
+      white-space: nowrap;
+      width: 34%;
+    }
+    .doc tbody td { color: var(--body); padding-right: 0; }
+    .doc tbody tr:last-child th,
+    .doc tbody tr:last-child td { border-bottom: none; }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 28px 36px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer p {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+    .site-footer a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .site-footer a:hover { color: var(--gold-soft); }
+    .footer-legal { font-size: 11px; color: var(--gold-dim); }
+    .footer-legal a[aria-current="page"] { color: var(--gold); }
+
+    /* ── Mobile ────────────────────────────────────────────────── */
+
+    @media (max-width: 600px) {
+      .page-wrap { padding: 0 20px 64px; }
+      .doc p, .doc li { font-size: 15px; }
+      .doc tbody th { white-space: normal; width: 36%; }
+      .doc tbody th, .doc tbody td { font-size: 14px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      body::before, .glow-top, .back-nav { display: none; }
+      .doc p, .doc li, .doc tbody td, .doc-lead { color: #222; }
+      .doc h2, .doc-title, .doc strong, .doc tbody th, .doc .callout { color: #000; }
+      .doc .callout { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-top"></div>
+
+  <nav class="back-nav">
+    <a class="back-link" href="/">&#8592; &nbsp;Back to Stage Buddy</a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <a class="site-logo" href="/">
+      <img src="/logo.png" alt="Stage Buddy" />
+    </a>
+
+    <header class="doc-header">
+      <p class="eyebrow">Brooke &nbsp;·&nbsp; AI Booking Coordinator</p>
+      <h1 class="doc-title">Client <em>Privacy</em> Notice</h1>
+      <div class="gold-rule"></div>
+      <p class="doc-updated">Last updated: <time datetime="2026-12-05">December 5, 2026</time></p>
+      <p class="doc-lead">Written for the people Brooke writes to: clients and prospective clients of the artists who use her.</p>
+    </header>
+
+    <main class="doc">
+
+      <section id="who-this-is-for">
+        <h2>Who this is for</h2>
+        <p>Brooke is an AI booking coordinator. Performers use her to answer booking inquiries and arrange their bookings. If you write to a performer's Brooke address, fill in their booking form, or hear from Brooke because the performer asked her to follow up with you, this notice explains what happens to your information.</p>
+        <ul>
+          <li><strong>The performer</strong> you are booking decides what happens with your booking. Your information is their business record.</li>
+          <li><strong>Stage Buddy</strong>, run by <span id="legal-name">[FOUNDER'S LEGAL NAME — TO COME FROM BROCK]</span>, doing business as Stage Buddy, provides Brooke and handles your information on the performer's behalf.</li>
+        </ul>
+      </section>
+
+      <section id="what-brooke-collects">
+        <h2>What Brooke collects</h2>
+        <p>Only what you give her, or what a booking needs.</p>
+        <ul>
+          <li><strong>Contact details:</strong> your name, email address, mobile number if you give it, and your organization.</li>
+          <li><strong>Event details:</strong> date, time, venue and address, audience size, what you want booked, set length and budget.</li>
+          <li><strong>Your messages:</strong> every email and form you send, and Brooke's replies.</li>
+          <li><strong>Files you send,</strong> such as a contract.</li>
+          <li><strong>Booking and payment records:</strong> the agreement, its signature, and amounts paid. Card details go straight to Stripe; Brooke never sees or stores them.</li>
+          <li><strong>Feedback:</strong> your answers if you fill in the survey after the event.</li>
+        </ul>
+      </section>
+
+      <section id="why-it-is-used">
+        <h2>Why it is used</h2>
+        <p>To arrange your booking: answer your questions, gather the details an agreement needs, work out travel, send the agreement and payment link, remind you before the event, and thank you after it.</p>
+        <p><strong>What it is never used for:</strong></p>
+        <ul>
+          <li>It is not sold.</li>
+          <li>It is not used to market anything to you other than that performer's own work.</li>
+          <li>It is not shared with other performers.</li>
+          <li>It is not used to train or improve Brooke.</li>
+        </ul>
+      </section>
+
+      <section id="texts">
+        <h2>Texts</h2>
+        <!-- TEXTS-SECTION: part 1 of texting-privacy-and-terms-draft.md goes here -->
+        <p>[TEXTS SECTION — TO COME FROM PART 1 OF THE DRAFT FILE]</p>
+        <p class="callout">No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Your consent to receive texts and your phone number are never shared with anyone, except the services that deliver the texts for us.</p>
+      </section>
+
+      <section id="who-handles-it">
+        <h2>Who handles it</h2>
+        <p>These services run Brooke and handle your information only to do that:</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">What it does with your information</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Anthropic</th><td>Reads your messages to draft Brooke's replies</td></tr>
+            <tr><th scope="row">Resend</th><td>Sends and receives email</td></tr>
+            <tr><th scope="row">Twilio</th><td>Sends and receives text messages</td></tr>
+            <tr><th scope="row">Supabase</th><td>Stores the records</td></tr>
+            <tr><th scope="row">Railway</th><td>Hosts the system</td></tr>
+            <tr><th scope="row">Stripe</th><td>Takes card payments</td></tr>
+            <tr><th scope="row">Hunter</th><td>Checks that an email address exists before Brooke writes to it</td></tr>
+            <tr><th scope="row">OpenStreetMap</th><td>Finds the venue's location to work out travel</td></tr>
+            <tr><th scope="row">Calendly</th><td>Books a call with the performer, if you ask for one</td></tr>
+          </tbody>
+        </table>
+        <p>The performer and, with the performer's permission, the person running Stage Buddy can read your conversation.</p>
+      </section>
+
+      <section id="how-long-and-your-choices">
+        <h2>How long it is kept, and your choices</h2>
+        <ul>
+          <li><strong>Kept as a permanent record.</strong> Your messages and the record of the booking are kept as a permanent business record and are not deleted. If the performer stops using Brooke, the records are closed off and not used.</li>
+          <li><strong>Ask to stop.</strong> Reply asking her to stop, for example "no thanks" or "please stop emailing me", and Brooke stops following up with you and the performer is told.</li>
+          <li><strong>Ask what is held.</strong> Write to the contact below for a copy of your information.</li>
+          <li><strong>Brooke is an AI.</strong> Her first message says so, and you can ask to speak with the performer directly at any time.</li>
+        </ul>
+      </section>
+
+      <section id="contact-and-changes">
+        <h2>Contact and changes</h2>
+        <ul>
+          <li><strong>Questions:</strong> <a href="mailto:bookings@stagebuddy.app">bookings@stagebuddy.app</a>.</li>
+          <li><strong>Where this notice lives:</strong> <a href="https://stagebuddy.app/privacy">stagebuddy.app/privacy</a>, linked from Brooke's signature and every booking form.</li>
+          <li><strong>Changes:</strong> this notice shows the date it was last changed.</li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div><!-- /page-wrap -->
+
+  <footer class="site-footer">
+    <p>© 2026 B Rock &amp; Co &nbsp;·&nbsp; Stage Buddy</p>
+    <a href="https://instagram.com/stagebuddyai" target="_blank" rel="noopener">@stagebuddyai</a>
+    <div class="footer-legal">
+      <a href="/privacy" aria-current="page">Privacy</a> &nbsp;·&nbsp; <a href="/texting-terms">Texting terms</a>
+    </div>
+  </footer>
+
+</body>
+</html>
