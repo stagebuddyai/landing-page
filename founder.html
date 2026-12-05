@@ -654,6 +654,36 @@
     .tbd-row input[type="checkbox"]:checked ~ .tbd-check::after { display: block; }
     .tbd-label-text { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
 
+    /* ── Texting consent, directly under the phone field ─────────── */
+
+    /* Carriers read this line when they review the texting campaign, so it
+       is set a size up from the form's other tick-box labels and in the body
+       colour: it has to be easy to read where the number is typed. */
+    .sms-consent { align-items: flex-start; width: auto; margin-top: 12px; }
+    .sms-consent .tbd-check { margin-top: 2px; }
+    .sms-consent .tbd-label-text {
+      font-size: 13px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      color: rgba(244,240,232,0.78);
+    }
+    .sms-consent input[type="checkbox"]:focus-visible ~ .tbd-check {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 2px;
+    }
+    .sms-consent-links {
+      margin: 8px 0 0 25px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sms-consent-links a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .sms-consent-links a:hover { color: var(--gold-soft); }
+
     /* ── Event format toggle ─────────────────────────────────────── */
 
     .format-toggle {
@@ -1022,6 +1052,22 @@
           <div class="field-group">
             <label class="field-label" for="b-phone">Phone Number <span class="optional">(optional)</span></label>
             <input class="field-input" type="tel" id="b-phone" autocomplete="tel" placeholder="e.g. 555-867-5309" />
+            <div class="field-error" id="err-b-phone">Please enter your mobile number so Brooke can text you, or untick the box below.</div>
+
+            <!-- Texting consent. Unticked by default, never required, and on
+                 its own: nothing else is agreed to by ticking it. The wording
+                 is version SMS_CONSENT_VERSION (in the script below); change
+                 one and you change the other. -->
+            <label class="tbd-row sms-consent">
+              <input type="checkbox" id="b-sms-consent" />
+              <span class="tbd-check"></span>
+              <span class="tbd-label-text" id="sms-consent-text">Yes, Brooke (B Rockstar's AI coordinator) can text me about this booking. A few messages per inquiry; msg &amp; data rates may apply. Reply STOP to stop, HELP for help.</span>
+            </label>
+            <p class="sms-consent-links">
+              <a href="/texting-terms" target="_blank" rel="noopener">Texting terms</a>
+              &nbsp;·&nbsp;
+              <a href="/privacy" target="_blank" rel="noopener">Privacy</a>
+            </p>
           </div>
         </div>
 
@@ -1274,6 +1320,13 @@
     // ── Lead token — read once from URL, never displayed or stored ──
     var _leadToken = (new URLSearchParams(window.location.search)).get('lead') || '';
 
+    // ── Texting consent — which wording the tick box showed ───────
+    // Brooke is told the version, never the words: she keeps the wording
+    // for each version on her side, so nothing a browser sends can change
+    // what somebody agreed to. Edit the sentence beside #b-sms-consent and
+    // this date changes with it, and Brooke needs the new version too.
+    var SMS_CONSENT_VERSION = '2026-12-05';
+
     // ── Date picker (flatpickr) ───────────────────────────────────
     flatpickr('#b-date', {
       dateFormat: 'm/d/Y',
@@ -1482,6 +1535,35 @@
       });
     })();
 
+    /* Texting consent needs a number to text.
+     *
+     * Ticking the box with the phone field empty asks for the number there
+     * and then, in amber like the email question: nothing is wrong yet. The
+     * submit button asks again in red and stops, because consent to text
+     * nobody is not something to send Brooke.
+     */
+    (function () {
+      var box   = document.getElementById('b-sms-consent');
+      var phone = document.getElementById('b-phone');
+      var err   = document.getElementById('err-b-phone');
+      if (!box || !phone || !err) return;
+
+      function refresh() {
+        if (box.checked && !phone.value.trim()) {
+          // Leave a red refusal from the submit button standing.
+          if (!phone.classList.contains('invalid')) err.classList.add('query');
+          err.classList.add('visible');
+        } else {
+          phone.classList.remove('invalid');
+          err.classList.remove('query');
+          err.classList.remove('visible');
+        }
+      }
+
+      box.addEventListener('change', refresh);
+      phone.addEventListener('input', refresh);
+    })();
+
     document.getElementById('btn-booking-submit').addEventListener('click', async function () {
 
       var ok = true;
@@ -1516,6 +1598,26 @@
         }
       }
 
+      // Ticked with no number: ask for it before anything is sent. If it is
+      // the only thing wrong, go to the phone field, which is a long scroll
+      // above this button.
+      var phone      = document.getElementById('b-phone').value.trim();
+      var smsConsent = document.getElementById('b-sms-consent').checked;
+      if (smsConsent && !phone) {
+        document.getElementById('b-phone').classList.add('invalid');
+        document.getElementById('err-b-phone').classList.remove('query');
+        document.getElementById('err-b-phone').classList.add('visible');
+        if (ok) {
+          document.getElementById('b-phone').scrollIntoView({ block: 'center' });
+          document.getElementById('b-phone').focus({ preventScroll: true });
+        }
+        ok = false;
+      } else {
+        document.getElementById('b-phone').classList.remove('invalid');
+        document.getElementById('err-b-phone').classList.remove('query');
+        document.getElementById('err-b-phone').classList.remove('visible');
+      }
+
       var eventType = document.getElementById('b-type').value;
       if (eventType === 'DJ Services' && window._getDjSubtype && window._getDjSubtype()) {
         eventType = 'DJ Services — ' + window._getDjSubtype();
@@ -1539,7 +1641,10 @@
       data.append('_replyto',     email);
       data.append('name',         name);
       data.append('email',        email);
-      data.append('phone',        document.getElementById('b-phone').value.trim());
+      data.append('phone',        phone);
+      // The email copy carries the texting answer too, as the same two fields.
+      data.append('sms_consent',         smsConsent ? 'true' : 'false');
+      data.append('sms_consent_version', SMS_CONSENT_VERSION);
       data.append('organization', document.getElementById('b-org').value.trim());
       data.append('event_date',   document.getElementById('b-date').value.trim());
       data.append('event_time',   document.getElementById('b-time').value.trim());
@@ -1570,7 +1675,10 @@
         body: JSON.stringify({
           name:           name,
           email:          email,
-          phone:          document.getElementById('b-phone').value.trim(),
+          phone:          phone,
+          // Whether the texting box was ticked, and which wording it showed.
+          sms_consent:         smsConsent,
+          sms_consent_version: SMS_CONSENT_VERSION,
           organization:   document.getElementById('b-org').value.trim(),
           event_date:     document.getElementById('b-date').value.trim(),
           event_time:     document.getElementById('b-time').value.trim(),
