@@ -194,17 +194,6 @@
     }
     .doc a:hover { color: var(--gold-soft); }
 
-    /* The sentence carriers look for, set apart so it cannot be missed. */
-    .doc .callout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--gold);
-      border-radius: 2px;
-      padding: 18px 22px;
-      margin: 4px 0 22px;
-      color: var(--white);
-    }
-
     /* ── Who handles it ────────────────────────────────────────── */
 
     .doc table {
@@ -282,8 +271,7 @@
       body { background: #fff; color: #000; }
       body::before, .glow-top, .back-nav { display: none; }
       .doc p, .doc li, .doc tbody td, .doc-lead { color: #222; }
-      .doc h2, .doc-title, .doc strong, .doc tbody th, .doc .callout { color: #000; }
-      .doc .callout { background: #fff; }
+      .doc h2, .doc-title, .doc strong, .doc tbody th { color: #000; }
     }
   </style>
 </head>
@@ -347,9 +335,15 @@
 
       <section id="texts">
         <h2>Texts</h2>
-        <!-- TEXTS-SECTION: part 1 of texting-privacy-and-terms-draft.md goes here -->
-        <p>[TEXTS SECTION — TO COME FROM PART 1 OF THE DRAFT FILE]</p>
-        <p class="callout">No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Your consent to receive texts and your phone number are never shared with anyone, except the services that deliver the texts for us.</p>
+        <p>If you tick the box on a booking form agreeing to texts, Brooke may text you about that booking. We keep a record of when you agreed, where, and the wording you saw.</p>
+        <ul>
+          <li><strong>What you'll get:</strong> messages about your inquiry and booking only. How many depends on the booking, usually a few.</li>
+          <li><strong>Stop anytime:</strong> reply STOP and texts end at once. Reply START to opt back in, or HELP for help. Email still reaches you.</li>
+          <li><strong>Quiet hours:</strong> texts go only between 8am and 9pm in your time zone.</li>
+          <!-- Carriers look for the two sentences after the bold lead. Keep them word for word. -->
+          <li><strong>Your number is not shared for marketing.</strong> No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Your consent to receive texts and your phone number are never shared with anyone, except the services that deliver the texts for us.</li>
+          <li>Msg &amp; data rates may apply.</li>
+        </ul>
       </section>
 
       <section id="who-handles-it">
