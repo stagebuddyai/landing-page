@@ -244,6 +244,20 @@
       color: var(--gold-soft);
     }
 
+    /* Privacy and texting terms: styled like the Instagram link above. */
+    .footer-legal { font-size: 13px; color: var(--gold-dim); }
+    .footer-legal a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-legal a:hover { color: var(--gold-soft); }
+
     .bottom-line {
       width: 1px;
       height: 60px;
@@ -764,6 +778,9 @@
   <footer class="site-footer">
     <p>© 2026 B Rock &amp; Co &nbsp;·&nbsp; Stage Buddy</p>
     <a class="ig" href="https://instagram.com/stagebuddyai" target="_blank" rel="noopener">@stagebuddyai</a>
+    <div class="footer-legal">
+      <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/texting-terms">Texting terms</a>
+    </div>
   </footer>
 
 </body>

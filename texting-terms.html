@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texting Terms — Brooke, Stage Buddy</title>
+  <meta name="description" content="Terms for booking texts from Brooke, the AI booking coordinator for B Rockstar: what you get, how you agree, how often, cost, and how to stop or get help." />
+  <link rel="canonical" href="https://stagebuddy.app/texting-terms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #0a0a0a;
+      --surface:    #161616;
+      --gold:       #c9a84c;
+      --gold-soft:  #e2c27d;
+      --gold-dim:   #7a6030;
+      --white:      #f4f0e8;
+      --muted:      #888880;
+      --border:     rgba(201,168,76,0.18);
+      --body:       rgba(244,240,232,0.78);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    .glow-top {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px 88px;
+    }
+
+    .back-nav {
+      position: relative;
+      z-index: 1;
+      padding: 20px 28px 0;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold-soft); }
+
+    .site-logo {
+      display: block;
+      text-align: center;
+      padding: 32px 0 36px;
+    }
+    .site-logo img {
+      width: 130px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* ── Document header ───────────────────────────────────────── */
+
+    .doc-header { text-align: center; padding-bottom: 44px; }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 6vw, 44px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .doc-title em { font-style: italic; color: var(--gold-soft); }
+
+    .gold-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold-dim);
+      margin: 20px auto 20px;
+    }
+
+    .doc-updated {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .doc-lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 18px auto 0;
+    }
+
+    /* ── Document body ─────────────────────────────────────────── */
+
+    .doc section {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 8px;
+    }
+
+    .doc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(21px, 3.6vw, 26px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .doc p,
+    .doc li {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--body);
+    }
+    .doc p { margin-bottom: 18px; }
+
+    .doc ul { list-style: none; margin: 0 0 22px; }
+    .doc li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .doc li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 12px;
+      color: var(--gold-dim);
+    }
+
+    .doc strong { font-weight: 500; color: var(--white); }
+
+    .doc a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .doc a:hover { color: var(--gold-soft); }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 28px 36px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer p {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+    .site-footer a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .site-footer a:hover { color: var(--gold-soft); }
+    .footer-legal { font-size: 11px; color: var(--gold-dim); }
+    .footer-legal a[aria-current="page"] { color: var(--gold); }
+
+    /* ── Mobile ────────────────────────────────────────────────── */
+
+    @media (max-width: 600px) {
+      .page-wrap { padding: 0 20px 64px; }
+      .doc p, .doc li { font-size: 15px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      body::before, .glow-top, .back-nav { display: none; }
+      .doc p, .doc li, .doc-lead { color: #222; }
+      .doc h2, .doc-title, .doc strong { color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-top"></div>
+
+  <nav class="back-nav">
+    <a class="back-link" href="/">&#8592; &nbsp;Back to Stage Buddy</a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <a class="site-logo" href="/">
+      <img src="/logo.png" alt="Stage Buddy" />
+    </a>
+
+    <header class="doc-header">
+      <p class="eyebrow">Brooke &nbsp;·&nbsp; AI Booking Coordinator</p>
+      <h1 class="doc-title">Texting <em>Terms</em></h1>
+      <div class="gold-rule"></div>
+      <p class="doc-updated">Last updated: <time datetime="2026-12-05">December 5, 2026</time></p>
+    </header>
+
+    <main class="doc">
+
+      <section id="terms">
+        <ul>
+          <li><strong>Program:</strong> booking texts from Brooke, the AI booking coordinator for B Rockstar (B ROCK COMPANY), run on Stage Buddy.</li>
+          <li><strong>What you'll get:</strong> texts about your booking inquiry and your booking: questions about the details, updates, and reminders. No promotions.</li>
+          <li><strong>How you agree:</strong> by ticking the box on a booking form. It's never required to book.</li>
+          <li><strong>How often:</strong> it varies with the booking; usually a few texts per inquiry.</li>
+          <li><strong>Cost:</strong> msg &amp; data rates may apply.</li>
+          <li><strong>Stop:</strong> reply STOP (or UNSUBSCRIBE, CANCEL, END, QUIT). You'll get one text confirming, then no more. Reply START to opt back in.</li>
+          <li><strong>Help:</strong> reply HELP, or email <a href="mailto:bookings@stagebuddy.app">bookings@stagebuddy.app</a>.</li>
+          <li>Carriers are not liable for delayed or undelivered messages.</li>
+          <li><strong>Privacy:</strong> see our privacy notice at <a href="/privacy">stagebuddy.app/privacy</a>.</li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div><!-- /page-wrap -->
+
+  <footer class="site-footer">
+    <p>© 2026 B Rock &amp; Co &nbsp;·&nbsp; Stage Buddy</p>
+    <a href="https://instagram.com/stagebuddyai" target="_blank" rel="noopener">@stagebuddyai</a>
+    <div class="footer-legal">
+      <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/texting-terms" aria-current="page">Texting terms</a>
+    </div>
+  </footer>
+
+</body>
+</html>
