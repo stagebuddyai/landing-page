@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Events — Stage Buddy</title>
-  <meta name="description" content="Live spoken word events in Atlanta and beyond. Crown Me Open Mic at Urban Grind — the longest-running poetry event in ATL." />
+  <meta name="description" content="Live spoken word events in Atlanta and beyond. Crown Me Open Mic at Urban Grind — the longest-running poetry event in ATL — plus The Vibe at Finally, Wine. and The Pull-Up at Twisted Pye." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -20,6 +20,8 @@
       --white:      #f4f0e8;
       --muted:      #888880;
       --border:     rgba(201,168,76,0.18);
+      --red:        #c0202e;
+      --red-soft:   #d83544;
     }
 
     html { scroll-behavior: smooth; }
@@ -240,6 +242,64 @@
     }
     .btn-ig:hover { color: var(--gold-soft); }
 
+    /* ── Event card with a flyer ───────────────────────────────── */
+
+    .event-card ~ .event-card { animation-delay: 0.45s; }
+    .event-card ~ .event-card ~ .event-card { animation-delay: 0.55s; }
+
+    .event-card.has-flyer {
+      display: grid;
+      grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: center;
+    }
+
+    .has-flyer .event-venue { margin-bottom: 0; }
+
+    .has-flyer .event-card-rule,
+    .has-flyer .event-desc,
+    .has-flyer .event-actions { grid-column: 1 / -1; }
+
+    .has-flyer .event-card-rule { margin-top: 32px; }
+
+    .event-flyer {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.22s ease;
+    }
+    .event-flyer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(0,0,0,0.55);
+    }
+    .event-flyer img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .btn-ticket.btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+    .btn-ticket.btn-red:hover {
+      background: var(--red-soft);
+      box-shadow: 0 8px 32px rgba(192,32,46,0.30);
+    }
+
+    .event-free {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      border-radius: 2px;
+      padding: 13px 24px;
+    }
+
     /* ── Coming soon teaser ────────────────────────────────────── */
 
     .teaser {
@@ -251,7 +311,7 @@
       overflow: hidden;
       opacity: 0;
       animation: fadeUp 0.8s ease forwards;
-      animation-delay: 0.55s;
+      animation-delay: 0.7s;
     }
 
     .teaser-bg {
@@ -324,6 +384,13 @@
 
     /* ── Mobile ────────────────────────────────────────────────── */
 
+    @media (max-width: 660px) {
+      .event-card.has-flyer { grid-template-columns: minmax(0, 1fr); }
+      .has-flyer .event-head { margin-top: 26px; }
+      .has-flyer .event-venue { margin-bottom: 20px; }
+      .has-flyer .event-card-rule { margin-top: 0; }
+    }
+
     @media (max-width: 480px) {
       .page-wrap { padding: 0 20px 60px; }
       .site-logo img { width: 200px; }
@@ -367,6 +434,54 @@
         </a>
         <a class="btn-ig" href="https://instagram.com/crownmevirtual" target="_blank" rel="noopener">
           &#64;CrownMeVirtual &nbsp;→
+        </a>
+      </div>
+    </div>
+
+    <!-- The Vibe -->
+    <div class="event-card has-flyer">
+      <a class="event-flyer" href="/events/the-vibe-flyer.webp" target="_blank" rel="noopener">
+        <img src="/events/the-vibe-flyer.webp" width="1122" height="1402" loading="lazy"
+             alt="Flyer for The Vibe, a storytellers-only open mic at Finally, Wine. in Kirkwood, every third Wednesday. Hosted by Queen Sheba, music curated by DJ Tarantula." />
+      </a>
+      <div class="event-head">
+        <span class="event-badge">Recurring · Atlanta, GA</span>
+        <h2 class="event-name">The Vibe</h2>
+        <p class="event-venue">Finally, Wine. · Kirkwood</p>
+      </div>
+      <div class="event-card-rule"></div>
+      <p class="event-desc">
+        The Vibe is every 3rd Wednesday: a storytellers-only open mic for poets, authors, and singers, acoustics only. Queen Sheba hosts and DJ Tarantula curates the music. The writing workshop runs 6:30 to 7:30 PM, doors open at 7, and the mic is live 7:30 to 9:30. Admission includes your first glass of wine.
+      </p>
+      <div class="event-actions">
+        <a class="btn-ticket btn-red" href="https://www.eventbrite.com/e/the-vibe-storytellers-only-open-mic-hosted-by-queen-sheba-dj-tarantula-registration-2005668878607?aff=oddtdtcreator" target="_blank" rel="noopener">
+          Get Tickets
+        </a>
+        <a class="btn-ig" href="https://instagram.com/thequeensheba" target="_blank" rel="noopener">
+          &#64;TheQueenSheba &nbsp;→
+        </a>
+      </div>
+    </div>
+
+    <!-- The Pull-Up -->
+    <div class="event-card has-flyer">
+      <a class="event-flyer" href="/events/the-pull-up-flyer.webp" target="_blank" rel="noopener">
+        <img src="/events/the-pull-up-flyer.webp" width="896" height="1195" loading="lazy"
+             alt="Flyer for The Pull-Up, the monthly open mic on I Got 5 On It Mondays at Twisted Pye, 1851 Market St, Douglasville, every first Monday. Hosted by Abyss, with DJ Tarantula on the 1s and 2s." />
+      </a>
+      <div class="event-head">
+        <span class="event-badge">Recurring · Douglasville, GA</span>
+        <h2 class="event-name">The Pull-Up</h2>
+        <p class="event-venue">Twisted Pye</p>
+      </div>
+      <div class="event-card-rule"></div>
+      <p class="event-desc">
+        The Pull-Up is every 1st Monday: the monthly open mic on I Got 5 On It Mondays at Twisted Pye, 1851 Market St. Abyss hosts and DJ Tarantula is on the 1s and 2s. Poets, spoken word artists, comedians, and musicians all get the mic. Happy hour runs 6 to 10 PM and the open mic 8 to 10. Good vibes, great food, and free to get in.
+      </p>
+      <div class="event-actions">
+        <span class="event-free">Free Entry</span>
+        <a class="btn-ig" href="https://instagram.com/teamabyss" target="_blank" rel="noopener">
+          &#64;TeamAbyss &nbsp;→
         </a>
       </div>
     </div>
