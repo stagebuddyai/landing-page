@@ -1324,6 +1324,15 @@
     // ── Lead token — read once from URL, never displayed or stored ──
     var _leadToken = (new URLSearchParams(window.location.search)).get('lead') || '';
 
+    // ── Source tag — which link brought them (?src=ig-dec-reel) ───
+    // Read once from the address and passed to Brooke with the inquiry.
+    // Always a string, empty when the link had none. Brooke keeps it only
+    // if it is a plain tag (letters, digits, dash, underscore; 40 at most).
+    var _sourceTag = (function () {
+      var q = new URLSearchParams(window.location.search);
+      return String(q.get('src') || q.get('utm_source') || '').slice(0, 80);
+    })();
+
     // ── Texting consent — which wording the tick box showed ───────
     // Brooke is told the version, never the words: she keeps the wording
     // for each version on her side, so nothing a browser sends can change
@@ -1701,7 +1710,8 @@
           booked_before:  priorEl ? priorEl.value : '',
           message:        document.getElementById('b-message').value.trim(),
           _gotcha:        document.getElementById('b-gotcha') ? document.getElementById('b-gotcha').value : '',
-          lead:           _leadToken
+          lead:           _leadToken,
+          src:            _sourceTag
         })
       }).catch(function () { /* never block the visitor on Brooke */ });
 
