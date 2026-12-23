@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Stage Buddy</title>
+  <meta name="description" content="The terms for using Stage Buddy: the website, Brooke the AI booking coordinator, and the tool that publishes posts to connected social accounts." />
+  <link rel="canonical" href="https://stagebuddy.app/terms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #0a0a0a;
+      --surface:    #161616;
+      --gold:       #c9a84c;
+      --gold-soft:  #e2c27d;
+      --gold-dim:   #7a6030;
+      --white:      #f4f0e8;
+      --muted:      #888880;
+      --border:     rgba(201,168,76,0.18);
+      --body:       rgba(244,240,232,0.78);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    .glow-top {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px 88px;
+    }
+
+    .back-nav {
+      position: relative;
+      z-index: 1;
+      padding: 20px 28px 0;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold-soft); }
+
+    .site-logo {
+      display: block;
+      text-align: center;
+      padding: 32px 0 36px;
+    }
+    .site-logo img {
+      width: 130px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* ── Document header ───────────────────────────────────────── */
+
+    .doc-header { text-align: center; padding-bottom: 44px; }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 6vw, 44px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .doc-title em { font-style: italic; color: var(--gold-soft); }
+
+    .gold-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold-dim);
+      margin: 20px auto 20px;
+    }
+
+    .doc-updated {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .doc-lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 18px auto 0;
+    }
+
+    /* ── Document body ─────────────────────────────────────────── */
+
+    .doc section {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 8px;
+    }
+
+    .doc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(21px, 3.6vw, 26px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .doc p,
+    .doc li {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--body);
+    }
+    .doc p { margin-bottom: 18px; }
+
+    .doc ul { list-style: none; margin: 0 0 22px; }
+    .doc li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .doc li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 12px;
+      color: var(--gold-dim);
+    }
+
+    .doc strong { font-weight: 500; color: var(--white); }
+
+    .doc a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .doc a:hover { color: var(--gold-soft); }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 28px 36px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer p {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+    .site-footer a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .site-footer a:hover { color: var(--gold-soft); }
+    .footer-legal { font-size: 11px; color: var(--gold-dim); }
+    .footer-legal a[aria-current="page"] { color: var(--gold); }
+
+    /* ── Mobile ────────────────────────────────────────────────── */
+
+    @media (max-width: 600px) {
+      .page-wrap { padding: 0 20px 64px; }
+      .doc p, .doc li { font-size: 15px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      body::before, .glow-top, .back-nav { display: none; }
+      .doc p, .doc li, .doc-lead { color: #222; }
+      .doc h2, .doc-title, .doc strong { color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-top"></div>
+
+  <nav class="back-nav">
+    <a class="back-link" href="/">&#8592; &nbsp;Back to Stage Buddy</a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <a class="site-logo" href="/">
+      <img src="/logo.png" alt="Stage Buddy" />
+    </a>
+
+    <header class="doc-header">
+      <p class="eyebrow">Stage Buddy</p>
+      <h1 class="doc-title">Terms of <em>Service</em></h1>
+      <div class="gold-rule"></div>
+      <p class="doc-updated">Last updated: <time datetime="2026-12-22">December 22, 2026</time></p>
+      <p class="doc-lead">For everyone who uses Stage Buddy: visitors, booking clients, performers, and people who connect a social account.</p>
+    </header>
+
+    <main class="doc">
+
+      <section id="agreement">
+        <h2>Agreeing to these terms</h2>
+        <p>These terms cover stagebuddy.app, Brooke (our AI booking coordinator), and our social posting tool. Together we call them "Stage Buddy". By using Stage Buddy, you agree to these terms. If you don't agree, please don't use it.</p>
+        <p>Stage Buddy is run by Brandon Brockington, doing business as B Rock &amp; Co ("we" or "us").</p>
+        <p>You must be at least 18 to book a performer, use Brooke as a performer, or connect a social account.</p>
+      </section>
+
+      <section id="brooke">
+        <h2>Brooke and bookings</h2>
+        <p>Brooke answers booking inquiries and arranges bookings for performers.</p>
+        <ul>
+          <li><strong>Brooke is an AI.</strong> She can make mistakes, so check the details she sends you.</li>
+          <li><strong>An inquiry is not a booking.</strong> The performer approves every booking. Nothing Brooke writes in conversation confirms one.</li>
+          <li><strong>The booking agreement comes first.</strong> Fees, deposits, cancellations and refunds are set by the agreement between the client and the performer. If it conflicts with these terms, the agreement decides.</li>
+          <li><strong>Who the booking is with.</strong> It is between the client and the performer. Unless we are the performer, we are not a party to it.</li>
+          <li><strong>Payments.</strong> Card payments go through Stripe and are also subject to Stripe's terms.</li>
+          <li><strong>Texts.</strong> Our <a href="/texting-terms">texting terms</a> cover text messages.</li>
+        </ul>
+      </section>
+
+      <section id="performers">
+        <h2>If you are a performer using Brooke</h2>
+        <ul>
+          <li>Keep your rates, availability and other details accurate, and review each booking before you approve it.</li>
+          <li>Keep your sign-in links and email account secure. You are responsible for what is done through your account.</li>
+          <li>Use client information only for your bookings, and follow the laws that apply to your work and your messages.</li>
+          <li>You can stop using Brooke at any time from your settings page.</li>
+          <li>If you have signed a separate agreement with us, such as a pilot agreement, it decides wherever it conflicts with these terms.</li>
+        </ul>
+      </section>
+
+      <section id="social">
+        <h2>Social accounts and posting</h2>
+        <p>Our posting tool publishes approved posts to social accounts connected to it, on services such as TikTok and Instagram. If you connect an account:</p>
+        <ul>
+          <li><strong>You give permission.</strong> You confirm the account is yours or that you may act for its owner, and you allow us to publish the posts you approve to it.</li>
+          <li><strong>You approve what goes out.</strong> We don't publish a post to your account without your approval.</li>
+          <li><strong>You need the rights.</strong> You must have permission to use everything in the post, including video, music, images, and the names and likenesses of people shown.</li>
+          <li><strong>The platform's rules apply too.</strong> Posts to TikTok are subject to TikTok's Terms of Service and Community Guidelines, and other services have their own. A platform may limit, refuse or remove a post.</li>
+          <li><strong>You can disconnect at any time,</strong> in the platform's own settings or by writing to us. Posts already published stay up until you remove them.</li>
+          <li>Stage Buddy is not owned, sponsored or endorsed by TikTok, Instagram or any other platform.</li>
+        </ul>
+      </section>
+
+      <section id="content">
+        <h2>Your content and ours</h2>
+        <p>You keep ownership of what you send or upload. You allow us to store, format and send it only as needed to provide Stage Buddy to you.</p>
+        <p>The Stage Buddy name, logo, website and software belong to us or our licensors. Please don't copy or resell them without permission.</p>
+      </section>
+
+      <section id="acceptable-use">
+        <h2>What you may not do</h2>
+        <ul>
+          <li>Break the law, or infringe anyone's rights or privacy.</li>
+          <li>Send spam, or post anything fraudulent, hateful, harassing or sexually exploitative.</li>
+          <li>Pretend to be someone else, or connect an account you have no permission to use.</li>
+          <li>Try to break into, overload, scrape or disrupt Stage Buddy, or get around its limits.</li>
+        </ul>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>Our <a href="/privacy">privacy policy</a> explains what Brooke collects, why, and your choices.</p>
+      </section>
+
+      <section id="ending">
+        <h2>Changes and ending access</h2>
+        <p>We may change, pause or stop any part of Stage Buddy. We may suspend or end your access if you break these terms or put others at risk. Bookings already agreed between a client and a performer are not cancelled by this.</p>
+      </section>
+
+      <section id="liability">
+        <h2>Warranties and liability</h2>
+        <p>Stage Buddy is provided "as is" and "as available". As far as the law allows, we make no warranties, express or implied, including that it will be uninterrupted or free of errors.</p>
+        <p>As far as the law allows, we are not liable for indirect or consequential losses, lost profits or lost data, or for what performers, clients or other companies' services do. Our total liability for any claim about Stage Buddy is limited to what you paid us for using it in the 12 months before the claim.</p>
+        <p>This section does not limit what a performer or client owes the other under a booking agreement. Nothing here removes rights or liability that the law does not allow us to limit.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact and changes</h2>
+        <ul>
+          <li><strong>Questions:</strong> <a href="mailto:bookings@stagebuddy.app">bookings@stagebuddy.app</a>.</li>
+          <li><strong>Changes:</strong> we may update these terms. The date at the top shows when they last changed, and using Stage Buddy after that means you accept the new version.</li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div><!-- /page-wrap -->
+
+  <footer class="site-footer">
+    <p>© 2026 B Rock &amp; Co &nbsp;·&nbsp; Stage Buddy</p>
+    <a href="https://instagram.com/stagebuddyai" target="_blank" rel="noopener">@stagebuddyai</a>
+    <div class="footer-legal">
+      <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms" aria-current="page">Terms</a> &nbsp;·&nbsp; <a href="/texting-terms">Texting terms</a>
+    </div>
+  </footer>
+
+</body>
+</html>
