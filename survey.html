@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Performer booking survey</title>
+<meta name="description" content="A short survey for people who get paid to perform. About 3 minutes.">
+<meta property="og:title" content="Performer booking survey">
+<meta property="og:description" content="A short survey for people who get paid to perform. About 3 minutes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#191a1c);--card:light-dark(#ffffff,#26282b);--ink:light-dark(#26272b,#f1f0ec);--soft:light-dark(#5d5e63,#b3b2ae);--line:light-dark(#d2cfc6,#474a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding-block:32px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:34px;line-height:1.12;font-weight:700;margin:0 0 16px;text-wrap:balance}
+h2{font-size:27px;line-height:1.2;font-weight:700;margin:24px 0 8px;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+p{margin:0 0 20px}.soft{color:var(--soft)}
+button{font:600 18px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);min-height:58px;border-radius:14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{background:var(--card);border:2px solid var(--line);padding:14px 18px;text-align:left}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.go{width:100%;background:var(--ink);color:var(--bg);border:0;margin-top:20px}
+.go:disabled{background:var(--line);color:var(--soft);cursor:default}
+.top{display:flex;align-items:center;justify-content:space-between;color:var(--soft);font-size:16px}
+.back{background:none;border:0;color:var(--soft);min-height:44px;padding:0 12px 0 0;font-size:16px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+/* The honeypot: off screen, out of the tab order, hidden from screen readers. */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite">
+<h1>Help us understand how performers get booked</h1>
+<p>For people who get paid to perform. Tell us what really happened, not what you wish happened.</p>
+</main>
+
+<div class="hp" aria-hidden="true">
+<label for="website">Leave this empty</label>
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+</div>
+<script>
+{
+const Q=[
+{id:"handler",q:"Who handles your booking messages?",a:["Just me","Someone who helps for free","Someone I pay","A manager or agent"]},
+{id:"inquiries",q:"In the last 60 days, how many people asked about booking you?",a:["None","1 to 5","6 to 15","16 or more"]},
+{id:"channel",q:"Where do most of them reach you?",a:["Email","Social media DMs","Text","Phone call","Website form","A booking site","In person or by referral"]},
+{id:"trouble",q:"In the last 60 days, which part of booking gave you the most trouble?",a:["Finding gigs","Answering messages","Agreeing on a price","Contracts","Getting paid","None of these"]},
+{id:"lost",q:"In the last 60 days, how many paid gigs did you lose because a reply was late or never went out?",a:["None","1","2","3 to 5","6 or more","I don't know"]},
+{id:"fee",q:"What does a typical gig pay you?",a:["Under $250","$250 to $499","$500 to $999","$1,000 to $2,499","$2,500 to $4,999","$5,000 or more"]},
+{id:"spend",q:"Last month, what did you pay for software or help to run your bookings?",n:"Leave out agent commissions.",a:["$0","$1 to $39","$40 to $58","$59 to $148","$149 to $348","$349 or more"]},
+{id:"handoff",q:"Which of these would you let software handle, if you approve every booking?",n:"Pick all that apply.",multi:true,a:["Find gigs for me","Answer the first message","Follow up with clients","Quote my set price","Send my contract","Collect the deposit","None of these"]},
+{id:"price",q:"If it did everything you just picked, what's the most you'd pay each month?",a:["$0","Up to $39","Up to $59","Up to $149","Up to $349"],skip:r=>(r.handoff||[]).includes("None of these")},
+{id:"stopper",q:"What would most likely stop you from using it?",a:["The price","I don't get enough inquiries","I don't trust AI with my name","I want to talk to clients myself","I already have something that works","Nothing"]},
+{id:"income",q:"Before expenses, what did performing bring in over the last 12 months?",a:["Under $5,000","$5,000 to $9,999","$10,000 to $24,999","$25,000 to $49,999","$50,000 to $99,999","$100,000 or more","Rather not say"]}
+];
+const app=document.getElementById("app");let r={},i=-1;
+
+// Only the real site saves to the live database. A preview or a local copy saves to
+// the staging one, so trying the page out can never mix with real answers.
+// Both keys are the public kind: all they can do here is add one finished survey.
+const LIVE=["stagebuddy.app","www.stagebuddy.app"].includes(location.hostname);
+const DB=LIVE?"https://mnqntjkpahiwypatbxls.supabase.co":"https://ilusxgawsyjugwrhgqts.supabase.co";
+const KEY=LIVE?"sb_publishable_E7dT01BLUrIk_NohMF4igg_ZW3sRIkz":"sb_publishable_Nh8NmXKcbJiUu3OhEh5zSg_37ZSYCnL";
+
+// ?src= in the link: a plain tag or nothing.
+const src=new URLSearchParams(location.search).get("src")||"";
+const source=/^[A-Za-z0-9-]{1,40}$/.test(src)?src:null;
+
+// One random id per visit. A retry sends the same one, so it can never add a second row.
+const id="10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>
+  (+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+
+let state="";
+const save=async()=>{
+  if(state==="saving"||state==="saved")return;
+  state="saving";draw();
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
+  try{
+    const res=await fetch(DB+"/rest/v1/rpc/submit_performer_survey",{
+      method:"POST",
+      headers:{apikey:KEY,"Content-Type":"application/json"},
+      signal:stop.signal,
+      body:JSON.stringify({
+        p_submission_id:id,p_source:source,p_website:document.getElementById("website").value,
+        ...Object.fromEntries(Q.map(x=>["p_"+x.id,r[x.id]??null]))
+      })
+    });
+    if(!res.ok)throw new Error(res.status);
+    state="saved";
+  }catch(_){state="failed"}
+  clearTimeout(timer);draw();
+};
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const step=d=>{do{i+=d}while(Q[i]?.skip?.(r));if(i>=Q.length)save();else draw()};
+const draw=()=>{
+  let h;
+  if(i<0){
+    h=el("h1",{textContent:"Help us understand how performers get booked"});
+    app.replaceChildren(h,
+      el("p",{textContent:"For people who get paid to perform. Tell us what really happened, not what you wish happened."}),
+      el("p",{className:"soft",textContent:"About 3 minutes. We do not ask for your name."}),
+      el("button",{id:"start",className:"go",textContent:"Start",onclick:()=>step(1)}));
+  }else if(i>=Q.length){
+    if(state==="saved"){
+      h=el("h1",{textContent:"That's it. Thank you."});
+      app.replaceChildren(h,el("p",{textContent:"You can close this page."}));
+    }else if(state==="failed"){
+      h=el("h1",{textContent:"Your answers did not save."});
+      app.replaceChildren(h,
+        el("p",{textContent:"They are still here. Keep this page open, check your connection and try again."}),
+        el("button",{id:"retry",className:"go",textContent:"Try again",onclick:save}));
+    }else{
+      h=el("h1",{textContent:"Saving your answers…"});
+      app.replaceChildren(h);
+    }
+  }else{
+    const x=Q[i],o=el("div",{className:"opts"}),fill=el("i");
+    fill.style.width=(i+1)/Q.length*100+"%";
+    h=el("h2",{textContent:x.q});
+    const next=el("button",{id:"next",className:"go",textContent:"Next",disabled:!(r[x.id]||[]).length,onclick:()=>step(1)});
+    x.a.forEach((t,n)=>{
+      const on=()=>x.multi?(r[x.id]||[]).includes(t):r[x.id]===t;
+      const b=el("button",{id:x.id+"-"+n,textContent:t,onclick:()=>{
+        if(!x.multi){r[x.id]=t;step(1);return}
+        const none="None of these";let s=r[x.id]||[];
+        s=s.includes(t)?s.filter(v=>v!==t):t===none?[none]:[...s.filter(v=>v!==none),t];
+        r[x.id]=s;if(s.includes(none))delete r.price;
+        [...o.children].forEach((c,m)=>c.setAttribute("aria-pressed",s.includes(x.a[m])));
+        next.disabled=!s.length;
+      }});
+      b.setAttribute("aria-pressed",on());o.append(b);
+    });
+    app.replaceChildren(
+      el("div",{className:"top"},el("button",{id:"back",className:"back",textContent:"Back",onclick:()=>step(-1)}),el("span",{textContent:(i+1)+" of "+Q.length})),
+      el("div",{className:"bar"},fill),h,
+      ...(x.n?[el("p",{className:"soft",textContent:x.n})]:[]),o,...(x.multi?[next]:[]));
+  }
+  h.tabIndex=-1;if(draw.ran)h.focus({preventScroll:true});draw.ran=true;scrollTo(0,0);
+};
+draw();
+}
+</script>
+</body>
+</html>
