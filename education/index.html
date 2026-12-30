@@ -576,6 +576,27 @@
       line-height: 1.6;
     }
 
+    /* ── Closed for now ────────────────────────────────────────── */
+
+    .closed-badge {
+      display: inline-block;
+      border: 1px solid var(--gold-dim);
+      border-radius: 2px;
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .bootcamp-section .closed-badge { margin-bottom: 24px; }
+    .bootcamp-section .pricing-heading,
+    .bootcamp-grid {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+    .bootcamp-grid .price-card { pointer-events: none; }
+
     .bootcamp-cta {
       display: flex;
       flex-direction: column;
@@ -726,8 +747,9 @@
   <section class="bootcamp-section">
     <div class="bootcamp-inner">
 
+      <p class="closed-badge">Not open right now</p>
       <h2 class="pricing-heading">Ready to go <em>all in?</em><br>Choose your path.</h2>
-      <p class="bootcamp-subhead">3 months. 1-on-1. Application required.</p>
+      <p class="bootcamp-subhead">We aren't taking applications for these programs right now.</p>
 
       <div class="bootcamp-grid">
 
@@ -768,8 +790,7 @@
       </div>
 
       <div class="bootcamp-cta">
-        <a class="cta-btn" href="/bootcamp">Apply for the Bootcamp</a>
-        <p class="apply-sub">Applications reviewed within 48 hours &nbsp;·&nbsp; Spots are limited</p>
+        <p class="apply-sub">Applications are closed</p>
       </div>
 
     </div>
