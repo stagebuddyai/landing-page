@@ -49,14 +49,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 const Q=[
 {id:"handler",q:"Who handles your booking messages?",a:["Just me","Someone who helps for free","Someone I pay","A manager or agent"]},
 {id:"inquiries",q:"In the last 60 days, how many people asked about booking you?",a:["None","1 to 5","6 to 15","16 or more"]},
-{id:"channel",q:"Where do most of them reach you?",a:["Email","Social media DMs","Text","Phone call","Website form","A booking site","In person or by referral"]},
-{id:"trouble",q:"In the last 60 days, which part of booking gave you the most trouble?",a:["Finding gigs","Answering messages","Agreeing on a price","Contracts","Getting paid","None of these"]},
+{id:"channel",q:"Where do people reach you about booking?",n:"Pick all that apply.",multi:true,a:["Email","Social media DMs","Text","Phone call","Website form","A booking site","In person or by referral"]},
+{id:"trouble",q:"In the last 60 days, which parts of booking gave you trouble?",n:"Pick all that apply.",multi:true,none:"None of these",a:["Finding gigs","Answering messages","Agreeing on a price","Contracts","Getting paid","None of these"]},
 {id:"lost",q:"In the last 60 days, how many paid gigs did you lose because a reply was late or never went out?",a:["None","1","2","3 to 5","6 or more","I don't know"]},
 {id:"fee",q:"What does a typical gig pay you?",a:["Under $250","$250 to $499","$500 to $999","$1,000 to $2,499","$2,500 to $4,999","$5,000 or more"]},
 {id:"spend",q:"Last month, what did you pay for software or help to run your bookings?",n:"Leave out agent commissions.",a:["$0","$1 to $39","$40 to $58","$59 to $148","$149 to $348","$349 or more"]},
-{id:"handoff",q:"Which of these would you let software handle, if you approve every booking?",n:"Pick all that apply.",multi:true,a:["Find gigs for me","Answer the first message","Follow up with clients","Quote my set price","Send my contract","Collect the deposit","None of these"]},
+{id:"handoff",q:"Which of these would you let software handle, if you approve every booking?",n:"Pick all that apply.",multi:true,none:"None of these",a:["Find gigs for me","Answer the first message","Follow up with clients","Quote my set price","Send my contract","Collect the deposit","None of these"]},
 {id:"price",q:"If it did everything you just picked, what's the most you'd pay each month?",a:["$0","Up to $39","Up to $59","Up to $149","Up to $349"],skip:r=>(r.handoff||[]).includes("None of these")},
-{id:"stopper",q:"What would most likely stop you from using it?",a:["The price","I don't get enough inquiries","I don't trust AI with my name","I want to talk to clients myself","I already have something that works","Nothing"]},
+{id:"stopper",q:"What might stop you from using it?",n:"Pick all that apply.",multi:true,none:"Nothing",a:["The price","I don't get enough inquiries","I don't trust AI with my name","I want to talk to clients myself","I already have something that works","Nothing"]},
 {id:"income",q:"Before expenses, what did performing bring in over the last 12 months?",a:["Under $5,000","$5,000 to $9,999","$10,000 to $24,999","$25,000 to $49,999","$50,000 to $99,999","$100,000 or more","Rather not say"]}
 ];
 const app=document.getElementById("app");let r={},i=-1;
@@ -82,7 +82,7 @@ const save=async()=>{
   state="saving";draw();
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
   try{
-    const res=await fetch(DB+"/rest/v1/rpc/submit_performer_survey",{
+    const res=await fetch(DB+"/rest/v1/rpc/submit_performer_survey_v2",{
       method:"POST",
       headers:{apikey:KEY,"Content-Type":"application/json"},
       signal:stop.signal,
@@ -128,9 +128,9 @@ const draw=()=>{
       const on=()=>x.multi?(r[x.id]||[]).includes(t):r[x.id]===t;
       const b=el("button",{id:x.id+"-"+n,textContent:t,onclick:()=>{
         if(!x.multi){r[x.id]=t;step(1);return}
-        const none="None of these";let s=r[x.id]||[];
+        const none=x.none;let s=r[x.id]||[];
         s=s.includes(t)?s.filter(v=>v!==t):t===none?[none]:[...s.filter(v=>v!==none),t];
-        r[x.id]=s;if(s.includes(none))delete r.price;
+        r[x.id]=s;if(x.id==="handoff"&&s.includes(none))delete r.price;
         [...o.children].forEach((c,m)=>c.setAttribute("aria-pressed",s.includes(x.a[m])));
         next.disabled=!s.length;
       }});

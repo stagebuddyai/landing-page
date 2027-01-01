@@ -1,6 +1,10 @@
 -- Performer survey: how many people gave each answer, by question.
 -- Test rows are always left out.
 --
+-- Version 1 asked for one answer to channel, trouble and stopper; version 2 lets
+-- people pick all that apply. Those three are counted apart, because one pick and
+-- several picks don't compare fairly. Every other question adds both together.
+--
 -- To filter by source tag, put it between the quotes on the next marked line.
 --   ''          everyone
 --   'instagram' only that tag
@@ -29,25 +33,37 @@ questions (n, question, choices) as (values
   (10, 'stopper',   array['The price','I don''t get enough inquiries','I don''t trust AI with my name','I want to talk to clients myself','I already have something that works','Nothing']),
   (11, 'income',    array['Under $5,000','$5,000 to $9,999','$10,000 to $24,999','$25,000 to $49,999','$50,000 to $99,999','$100,000 or more','Rather not say'])
 ),
+asked as (                            -- one line per question, or per version of it
+  select q.*, v.version,
+         case v.version when 1 then ' (pick one, version 1)'
+                        when 2 then ' (pick all, version 2)' else '' end as note
+  from questions q
+  cross join lateral (
+    select distinct case when q.question in ('channel', 'trouble', 'stopper')
+                         then r.survey_version end as version
+    from rows r) v
+),
 given as (
-  select a.question, a.answer
+  select survey_version, a.question, unnest(a.answers) as answer
   from rows, lateral (values
-    ('handler', handler), ('inquiries', inquiries), ('channel', channel),
-    ('trouble', trouble), ('lost', lost), ('fee', fee), ('spend', spend),
-    ('price', coalesce(price, '(skipped)')), ('stopper', stopper), ('income', income)
-  ) as a (question, answer)
-  union all
-  select 'handoff', unnest(handoff) from rows
+    ('handler', array[handler]), ('inquiries', array[inquiries]), ('channel', channel),
+    ('trouble', trouble), ('lost', array[lost]), ('fee', array[fee]),
+    ('spend', array[spend]), ('handoff', handoff),
+    ('price', array[coalesce(price, '(skipped)')]), ('stopper', stopper),
+    ('income', array[income])
+  ) as a (question, answers)
 )
 select
   q.n as "#",
-  q.question,
+  q.question || q.note as question,
   c.answer,
   count(g.answer) as people,
-  -- Question 8 allows several picks, so its percentages can add up to more than 100.
-  round(100.0 * count(g.answer) / nullif((select count(*) from rows), 0), 1) as percent_of_surveys
-from questions q
+  -- Where people can pick several, the percentages can add up to more than 100.
+  round(100.0 * count(g.answer) / nullif((select count(*) from rows r
+    where q.version is null or r.survey_version = q.version), 0), 1) as percent_of_surveys
+from asked q
 cross join lateral unnest(q.choices) with ordinality as c (answer, position)
 left join given g on g.question = q.question and g.answer = c.answer
-group by q.n, q.question, c.answer, c.position
-order by q.n, c.position;
+  and (q.version is null or g.survey_version = q.version)
+group by q.n, q.question, q.note, q.version, c.answer, c.position
+order by q.n, q.version desc nulls last, c.position;
